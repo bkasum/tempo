@@ -1,0 +1,30 @@
+/* Tempo motion tokens. Change the values here, nowhere else. */
+:root {
+	/* How long */
+	--tempo-press: 120ms; /* buttons, toggles */
+	--tempo-quick: 160ms; /* tooltips, hovers */
+	--tempo-base: 260ms; /* menus, popovers, tabs */
+	--tempo-drawer: 400ms; /* drawers and dialogs only */
+	--tempo-fade: 200ms; /* opacity and color, kept for reduced motion */
+
+	/* What shape */
+	--tempo-out: cubic-bezier(0.3, 0.8, 0.4, 1); /* arriving and leaving */
+	--tempo-in-out: cubic-bezier(0.7, 0, 0.2, 1); /* moving across the screen */
+	--tempo-glide: cubic-bezier(0.3, 0.75, 0, 1); /* drawers and sheets */
+
+	/* How far */
+	--tempo-from: 0.9; /* scale something starts from */
+	--tempo-down: 0.97; /* scale of a pressed button */
+}
+
+/* Movement stops, fades stay. */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--tempo-press: 1ms;
+		--tempo-quick: 1ms;
+		--tempo-base: 1ms;
+		--tempo-drawer: 1ms;
+		--tempo-from: 1;
+		--tempo-down: 1;
+	}
+}

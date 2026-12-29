@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Tempo: eight rules for interface motion</title>
+		<meta name="description" content="Eight rules for interface motion, with live previews, tokens and a linter. Inspired by Emil Kowalski." />
+		<link rel="icon" href="site/favicon.svg" />
+		<link rel="stylesheet" href="tempo.css" />
+		<link rel="stylesheet" href="site/base.css" />
+		<link rel="stylesheet" href="site/rules.css" />
+		<link rel="stylesheet" href="site/sections.css" />
+		<link rel="stylesheet" href="site/previews.css" />
+		<link rel="stylesheet" href="site/wrong.css" />
+		<script type="module" src="site/page.js"></script>
+	</head>
+	<body>
+		<header class="top">
+			<nav class="wrap nav" aria-label="Main">
+				<a href="#top" class="brand">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9L21 22H3z" stroke="none" /><path d="M12 18 17 5" stroke-width="2" stroke-linecap="round" /></svg>
+					Tempo
+				</a>
+				<a href="#rules">Rules</a>
+				<a href="#tokens">Tokens</a>
+				<a href="#linter">Linter</a>
+				<button type="button" id="theme">Light</button>
+			</nav>
+		</header>
+
+		<main>
+			<div class="wrap hero">
+				<h1>Eight rules for motion that feels right</h1>
+				<p class="lead">
+					See each one done wrong and right, side by side. Then copy the tokens and let the linter keep you honest. Inspired by
+					<a href="https://emilkowal.ski/ui/great-animations">Great Animations</a> by Emil Kowalski.
+				</p>
+				<div class="actions">
+					<button type="button" class="button" id="copy-prompt">Copy prompt for my agent</button>
+					<a class="button quiet" href="#rules">See the rules</a>
+				</div>
+			</div>
+
+			<section class="wrap" id="rules">
+				<div class="rules-head">
+					<h2>Feel the difference. <span>Menus start smaller than the tokens, so the movement is easy to see.</span></h2>
+					<label class="switch"><input type="checkbox" id="slow" /><span class="switch-track"></span>Slow motion</label>
+				</div>
+				<p class="still" id="still" hidden>Your device asks for reduced motion, so the previews fade instead of moving.</p>
+				<ol class="rules" id="rule-list"></ol>
+			</section>
+
+			<section class="wrap" id="tokens">
+				<h2>Copy one file. <span>No dependencies. Reduced motion is already handled.</span></h2>
+				<div class="tokens">
+					<div class="curves" id="curves"></div>
+					<div class="code">
+						<div class="code-bar">
+							<span>tempo.css</span>
+							<button type="button" class="button quiet small" id="copy-css">Copy</button>
+						</div>
+						<pre tabindex="0" aria-label="tempo.css"><code id="css"></code></pre>
+					</div>
+				</div>
+			</section>
+
+			<section class="wrap" id="linter">
+				<h2>Let the linter catch it. <span>It checks three rules and two bad habits. The rest need your eyes.</span></h2>
+				<div class="lint">
+					<textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code to check"></textarea>
+					<div class="findings">
+						<p id="count" aria-live="polite"></p>
+						<ul id="findings"></ul>
+					</div>
+				</div>
+				<div class="command">
+					<code>npx github:bkasum/tempo src</code>
+					<button type="button" class="button quiet small" id="copy-command">Copy</button>
+				</div>
+			</section>
+		</main>
+
+		<footer class="credit" id="credit">
+			<div class="wrap">
+				<h2>Thank you, Emil. <span>The thinking behind these rules is his.</span></h2>
+				<p>
+					Tempo is a short version of ideas I learned from <a href="https://emilkowal.ski">Emil Kowalski</a>, mostly from his article
+					<a href="https://emilkowal.ski/ui/great-animations">Great Animations</a>. The wording, values
+					and previews are mine, and he isn't involved in this project. For the full depth, use
+					<a href="https://github.com/emilkowalski/skills">his skills for designers and engineers</a>.
+				</p>
+				<p class="colophon">Made by <a href="https://benkasum.info">Ben Kasum</a>. MIT license.</p>
+			</div>
+		</footer>
+
+		<div class="toast" id="toast" role="status"><strong></strong><span></span></div>
+	</body>
+</html>

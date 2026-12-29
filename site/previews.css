@@ -1,0 +1,234 @@
+/* The right way. Every preview follows the rules here. wrong.css breaks them, one at a time. */
+.stage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 18rem;
+	border-bottom: 1px solid var(--line);
+	overflow: hidden;
+	background: var(--panel);
+	font-size: 0.8125rem;
+	user-select: none;
+}
+.menu-button {
+	display: inline-grid;
+	place-items: center;
+	min-height: 2.25rem;
+	padding-inline: 1rem;
+	border-radius: 0.5rem;
+	background: var(--primary);
+	color: var(--page);
+	font-weight: 510;
+	transition: transform var(--tempo-press) var(--tempo-out), background-color var(--tempo-press) var(--tempo-out);
+}
+.menu-button:active,
+.menu-button.down,
+.press.on .menu-button {
+	transform: scale(var(--tempo-down));
+}
+.press .menu-button {
+	min-height: 3.25rem;
+	padding-inline: 1.75rem;
+	border-radius: 0.75rem;
+	font-size: 1.125rem;
+}
+
+/* Both save buttons change color. Only the right one scales down. */
+@media (hover: hover) {
+	button.menu-button:hover {
+		background: color-mix(in oklab, var(--primary) 84%, var(--page));
+	}
+}
+button.menu-button:active,
+.menu-button.down,
+.press.on .menu-button {
+	background: color-mix(in oklab, var(--primary) 62%, var(--page));
+}
+
+/* Menu: starts fast, grows from its button. Closing is instant so it can replay. */
+.menu {
+	width: min(10.5rem, 100%);
+	margin-top: 0.5rem;
+	padding: 0.3125rem;
+	border-radius: 0.75rem;
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+	transform-origin: 1.5rem 0;
+	transform: scale(var(--tempo-from));
+	opacity: 0;
+}
+.menu li {
+	padding: 0.4375rem 0.6875rem;
+	border-radius: 0.5rem;
+	white-space: nowrap;
+}
+.menu li:first-child {
+	background: var(--raised);
+}
+.on .menu {
+	transform: none;
+	opacity: 1;
+	transition: transform var(--tempo-base) var(--tempo-out), opacity var(--tempo-fade) var(--tempo-out);
+}
+.anchor {
+	width: min(10.5rem, 100% - 1.5rem);
+}
+/* Same length as the wrong side, fade included, so only the curve differs. */
+.start.on .menu {
+	transition-duration: var(--tempo-base), var(--tempo-base);
+}
+/* A smaller start than the token, so the movement is easy to see. */
+.start .menu,
+.origin .menu {
+	transform: scale(0.65);
+}
+.start.on .menu,
+.origin.on .menu {
+	transform: none;
+}
+
+/* Launcher: opened from the keyboard all day, so no motion at all. */
+.launcher {
+	width: min(15rem, 100% - 1.5rem);
+	margin-bottom: 2.75rem;
+	padding: 0.3125rem;
+	border-radius: 0.75rem;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	transform: scale(0.8);
+	opacity: 0;
+}
+.on .launcher {
+	transform: none;
+	opacity: 1;
+}
+.launcher p {
+	margin: 0 0 0.3125rem;
+	padding: 0.4375rem 0.6875rem 0.625rem;
+	border-bottom: 1px solid var(--line);
+	color: var(--ink);
+}
+.launcher p span::after {
+	content: '';
+	display: inline-block;
+	width: 2px;
+	height: 1.1em;
+	margin-left: 1px;
+	vertical-align: -0.2em;
+	background: var(--ink);
+}
+.launcher li {
+	padding: 0.4375rem 0.6875rem;
+	border-radius: 0.5rem;
+	white-space: nowrap;
+}
+.launcher li:first-child {
+	background: var(--raised);
+}
+kbd {
+	display: inline-block;
+	min-width: 1.625rem;
+	padding: 0 0.4375rem;
+	border-radius: 0.375rem;
+	background: var(--surface);
+	box-shadow: 0 0 0 1px var(--line), 0 2px 0 var(--line);
+	color: var(--ink);
+	font: 510 0.75rem/1.5rem 'Inter', system-ui, sans-serif;
+	text-align: center;
+}
+.key {
+	position: absolute;
+	bottom: 1rem;
+	min-width: 2.25rem;
+	line-height: 2rem;
+}
+.key.down {
+	background: var(--ink);
+	color: var(--page);
+}
+
+/* Tabs */
+.tabs {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	width: min(15rem, 100% - 1.25rem);
+	padding: 0.25rem;
+	border-radius: 999px;
+	background: var(--raised);
+	text-align: center;
+	line-height: 2.25rem;
+}
+.tabs span {
+	position: relative;
+}
+.tabs i {
+	position: absolute;
+	inset: 0.25rem auto 0.25rem 0.25rem;
+	width: calc((100% - 0.5rem) / 3);
+	border-radius: 999px;
+	background: light-dark(#fff, #3a3b3f);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+	transform: translateX(calc(var(--i, 0) * 100%));
+	transition: transform var(--tempo-base) var(--tempo-in-out);
+}
+
+/* Card */
+.card {
+	width: min(12rem, 100% - 1.5rem);
+	padding: 1rem;
+	border-radius: 0.875rem;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	transform: scale(var(--tempo-from));
+	opacity: 0;
+}
+.card strong {
+	display: block;
+}
+.on .card {
+	transform: none;
+	opacity: 1;
+	transition: transform var(--tempo-base) var(--tempo-out), opacity var(--tempo-fade) var(--tempo-out);
+}
+
+/* Drawer: a transition, so it turns around from wherever it is. */
+.drawer {
+	position: absolute;
+	inset: auto 0.75rem 0;
+	height: 9.5rem;
+	padding: 0.625rem 1rem;
+	border-radius: 1rem 1rem 0 0;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	transform: translateY(105%);
+	transition: transform 1500ms cubic-bezier(0.4, 0, 0.6, 1); /* tempo-ignore: slowed down so the turn is easy to see */
+}
+.interrupt {
+	align-items: start;
+	padding-top: 1.25rem;
+}
+.drawer::before {
+	content: '';
+	display: block;
+	width: 2.25rem;
+	height: 0.25rem;
+	margin: 0 auto 0.75rem;
+	border-radius: 999px;
+	background: var(--line);
+}
+.on .drawer {
+	transform: none;
+}
+
+/* Reduced motion: only the fade is left. */
+.calm .card {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.drawer {
+		transition-duration: 1ms;
+	}
+}

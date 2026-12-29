@@ -1,0 +1,136 @@
+/* One frame, split by hairlines. */
+.rules-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+.still {
+	margin-top: 1rem;
+	color: var(--soft);
+}
+.rules {
+	display: grid;
+	gap: 1px;
+	grid-template-columns: minmax(0, 1fr);
+	margin-top: 3rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	overflow: hidden;
+	background: linear-gradient(var(--line) 0 0) var(--page);
+}
+.rule {
+	min-width: 0;
+	background: var(--page);
+}
+.pair {
+	display: grid;
+	border-top: 1px solid var(--line);
+	grid-template-columns: 1fr 1fr;
+}
+.pair figure {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.pair .good {
+	border-left: 1px solid var(--line);
+}
+.pair figcaption {
+	flex: 1;
+	padding: 0.75rem 1.5rem 1.25rem;
+	font: 0.75rem/1.5 var(--mono);
+	letter-spacing: 0;
+	color: var(--soft);
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+.pair b {
+	display: block;
+	font: 510 0.8125rem/1.6 'Inter', system-ui, sans-serif;
+	color: var(--right);
+}
+.pair .bad b {
+	color: var(--wrong);
+}
+.about {
+	padding: 1.5rem;
+	color: var(--soft);
+}
+.about .button {
+	margin-top: 1.25rem;
+}
+.about h3 {
+	font-size: 1.0625rem;
+	font-weight: 510;
+	line-height: 1.5;
+	color: var(--ink);
+}
+.about p {
+	max-width: 36rem;
+	margin-top: 0.25rem;
+	text-wrap: pretty;
+}
+.about .source {
+	margin-top: 0.75rem;
+	font-size: 0.8125rem;
+}
+.source a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--soft);
+}
+.source svg {
+	width: 0.75rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.25;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.source a:hover {
+	color: var(--ink);
+}
+
+.switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	min-height: 2.5rem;
+	font-size: 0.8125rem;
+	color: var(--soft);
+	cursor: pointer;
+}
+.switch input {
+	position: absolute;
+	opacity: 0;
+}
+.switch-track {
+	width: 2rem;
+	height: 1.25rem;
+	padding: 0.1875rem;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--ink) 24%, var(--page));
+}
+.switch-track::before {
+	content: '';
+	display: block;
+	height: 100%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform var(--tempo-quick) var(--tempo-in-out);
+}
+.switch :checked + .switch-track {
+	background: var(--primary);
+}
+.switch :checked + .switch-track::before {
+	background: var(--page);
+	transform: translateX(0.75rem);
+}
+.switch :focus-visible + .switch-track {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}

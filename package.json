@@ -1,0 +1,25 @@
+{
+	"name": "@bkasum/tempo",
+	"version": "0.1.0",
+	"description": "Eight rules for interface motion, with live previews, tokens and a linter. Inspired by Emil Kowalski.",
+	"license": "MIT",
+	"author": "Ben Kasum (https://benkasum.info)",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/bkasum/tempo.git"
+	},
+	"keywords": ["animation", "motion", "design-tokens", "easing", "linter", "css"],
+	"type": "module",
+	"bin": { "tempo": "./cli.js" },
+	"exports": {
+		".": "./lint.js",
+		"./tempo.css": "./tempo.css"
+	},
+	"files": ["cli.js", "lint.js", "tempo.css", "AGENTS.md"],
+	"scripts": {
+		"dev": "python3 -m http.server 5200 --bind 127.0.0.1",
+		"lint": "node cli.js .",
+		"test": "node --test"
+	},
+	"engines": { "node": ">=20" }
+}
