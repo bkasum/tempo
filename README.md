@@ -1,8 +1,12 @@
 # Tempo
 
+**[tempo-rules.vercel.app](https://tempo-rules.vercel.app)**
+
 Eight rules for interface motion. Each one has a live preview of the wrong way next to the right way, and a linter catches the mistakes a machine can see.
 
 **Inspired by [Great Animations](https://emilkowal.ski/ui/great-animations) by [Emil Kowalski](https://emilkowal.ski).** The thinking behind these rules is his. Tempo is a shorter version in my own words, with my own values. For the full depth, use [his skills](https://github.com/emilkowalski/skills). He isn't involved in this project.
+
+[![Two share menus paused at the same moment. The wrong one is barely visible, the right one is fully open.](docs/preview.png)](https://tempo-rules.vercel.app)
 
 ## The rules
 
